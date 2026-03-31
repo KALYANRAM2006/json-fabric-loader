@@ -1,0 +1,145 @@
+{
+  "configurations": [
+    {
+      "config_name": "test_queue_data",
+      "enabled": true,
+      "source": {
+        "path": "Files/queue_data/queue_8536_GI_MD_*.json",
+        "type": "lakehouse",
+        "is_array": false,
+        "multiline": true
+      },
+      "target": {
+        "schema": "dbo",
+        "table": "QUEUE_DATA_TEST"
+      },
+      "load_strategy": {
+        "mode": "overwrite",
+        "merge_keys": null
+      },
+      "column_mapping": [
+        {
+          "json_path": "$.queue_id",
+          "column_name": "QUEUE_ID",
+          "data_type": "STRING"
+        },
+        {
+          "json_path": "$.queue_name",
+          "column_name": "QUEUE_NAME",
+          "data_type": "STRING"
+        },
+        {
+          "json_path": "$.date_interval",
+          "column_name": "DATE_INTERVAL",
+          "data_type": "STRING"
+        },
+        {
+          "json_path": "$.timestamp",
+          "column_name": "TIMESTAMP",
+          "data_type": "TIMESTAMP"
+        },
+        {
+          "json_path": "$.total_conversations",
+          "column_name": "TOTAL_CONVERSATIONS",
+          "data_type": "BIGINT"
+        }
+      ],
+      "transformations": {
+        "where_clause": null,
+        "custom_transforms": null
+      },
+      "schedule": {
+        "frequency": "manual"
+      }
+    },
+    {
+      "config_name": "example_customers",
+      "enabled": false,
+      "source": {
+        "path": "Files/raw/customers/customers.json",
+        "type": "lakehouse",
+        "is_array": true,
+        "multiline": true
+      },
+      "target": {
+        "schema": "dbo",
+        "table": "CUSTOMERS_STG"
+      },
+      "load_strategy": {
+        "mode": "overwrite",
+        "merge_keys": null
+      },
+      "column_mapping": [
+        {
+          "json_path": "$.customer_id",
+          "column_name": "CUSTOMER_ID",
+          "data_type": "BIGINT"
+        },
+        {
+          "json_path": "$.name",
+          "column_name": "CUSTOMER_NAME",
+          "data_type": "STRING"
+        },
+        {
+          "json_path": "$.email",
+          "column_name": "EMAIL",
+          "data_type": "STRING"
+        }
+      ],
+      "transformations": {
+        "where_clause": null,
+        "custom_transforms": null
+      },
+      "schedule": {
+        "frequency": "daily"
+      }
+    },
+    {
+      "config_name": "example_orders_merge",
+      "enabled": false,
+      "source": {
+        "path": "Files/raw/orders/*.json",
+        "type": "lakehouse",
+        "is_array": true,
+        "multiline": true
+      },
+      "target": {
+        "schema": "dbo",
+        "table": "ORDERS"
+      },
+      "load_strategy": {
+        "mode": "merge",
+        "merge_keys": ["order_id"]
+      },
+      "column_mapping": [
+        {
+          "json_path": "$.order_id",
+          "column_name": "ORDER_ID",
+          "data_type": "BIGINT"
+        },
+        {
+          "json_path": "$.customer.id",
+          "column_name": "CUSTOMER_ID",
+          "data_type": "BIGINT"
+        },
+        {
+          "json_path": "$.order_date",
+          "column_name": "ORDER_DATE",
+          "data_type": "DATE"
+        },
+        {
+          "json_path": "$.total_amount",
+          "column_name": "TOTAL_AMOUNT",
+          "data_type": "DECIMAL(18,2)"
+        }
+      ],
+      "transformations": {
+        "where_clause": null,
+        "custom_transforms": null
+      },
+      "schedule": {
+        "frequency": "hourly"
+      }
+    }
+  ]
+}

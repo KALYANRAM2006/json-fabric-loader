@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* Tree checkbox styles */
+.tree-node-checkbox {
+  @apply w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500;
+}
+
+/* Code preview */
+.code-block {
+  @apply bg-gray-900 text-green-400 font-mono text-sm p-4 rounded-lg overflow-auto;
+  tab-size: 4;
+}
+
+/* Step indicator */
+.step-active {
+  @apply bg-blue-600 text-white;
+}
+.step-complete {
+  @apply bg-green-500 text-white;
+}
+.step-inactive {
+  @apply bg-gray-200 text-gray-500;
+}
