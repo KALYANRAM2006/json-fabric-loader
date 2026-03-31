@@ -116,5 +116,5 @@ Internal use only - Cedars-Sinai Health System
 
 ## Authors
 
-- Data Engineering Team, Cedars-Sinai Health System
+- Kalyan Jonnagadla, Cedars-Sinai Health System
 - Built with assistance from Claude AI (Anthropic)
